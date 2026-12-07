@@ -1,0 +1,21 @@
+services:
+  n8n:
+    build: .
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    volumes:
+      - n8n_data:/home/node/.n8n
+    environment:
+      - TZ=America/Sao_Paulo
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_PORT=5678
+      - NODE_FUNCTION_ALLOW_EXTERNAL=pptxgenjs
+
+volumes:
+  n8n_data:
